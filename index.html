@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Datos de Transferencia</title>
+  <title>Tech & Trade - Pagos</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f3f4f6;
+      /* Gradiente de fondo oscuro y tecnológico */
+      background: linear-gradient(135deg, #051622 0%, #0b2a46 50%, #144a74 100%);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -16,99 +17,121 @@
       padding: 20px;
       box-sizing: border-box;
     }
+
     .card {
-      background-color: #ffffff;
+      /* Efecto Transparente (Glassmorphism) */
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       width: 100%;
       max-width: 350px;
-      border-radius: 16px;
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-      padding: 24px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      padding: 30px 24px;
       text-align: center;
+      color: #ffffff;
     }
+
     .profile-icon {
-      width: 60px;
-      height: 60px;
-      background-color: #2563eb;
-      color: white;
+      width: 80px;
+      height: 80px;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: bold;
+      object-fit: cover;
       margin: 0 auto 16px auto;
-    }
-    h2 {
-      margin: 0 0 4px 0;
-      color: #1f2937;
-      font-size: 20px;
-    }
-    p.subtitle {
-      margin: 0 0 24px 0;
-      color: #6b7280;
-      font-size: 14px;
-    }
-    .data-group {
-      text-align: left;
-      margin-bottom: 16px;
-    }
-    .label {
-      font-size: 12px;
-      color: #6b7280;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
+      border: 3px solid #4CB8B3; /* Borde color cian del logo */
+      box-shadow: 0 0 15px rgba(76, 184, 179, 0.4);
       display: block;
     }
+
+    h2 {
+      margin: 0 0 4px 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    p.subtitle {
+      margin: 0 0 28px 0;
+      color: #8eddbf; /* Verde claro del logo */
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .data-group {
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .label {
+      font-size: 11px;
+      color: #aebfd1;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
     .value-box {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background-color: #f9fafb;
-      border: 1px solid #e5e7eb;
-      padding: 12px;
-      border-radius: 8px;
+      /* Fondo oscuro semi-transparente para los datos */
+      background-color: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 16px;
+      border-radius: 10px;
     }
+
     .value {
       font-size: 16px;
-      color: #111827;
+      color: #4CB8B3; /* Cian tecnológico */
       font-family: monospace;
       font-weight: 600;
+      letter-spacing: 0.5px;
     }
+
     .copy-btn {
-      background-color: #e5e7eb;
-      color: #374151;
+      /* Gradiente en los botones basado en los colores de tu logo */
+      background: linear-gradient(90deg, #4CB8B3, #72C063);
+      color: #051622;
       border: none;
-      padding: 6px 12px;
+      padding: 8px 14px;
       border-radius: 6px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(114, 192, 99, 0.3);
     }
+
     .copy-btn:hover {
-      background-color: #d1d5db;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(114, 192, 99, 0.4);
     }
+
     .copy-btn.copied {
-      background-color: #10b981;
-      color: white;
+      background: #ffffff;
+      color: #10b981;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
     }
   </style>
 </head>
 <body>
 
   <div class="card">
-    <!-- Iniciales o Logo -->
-    <div class="profile-icon">JS</div>
+    <!-- Aquí va tu logo. Asegúrate de que la imagen se llame logo.jpg -->
+    <img src="logo.jpg" alt="Tech & Trade" class="profile-icon">
     
     <h2>Jonathan Salgado</h2>
-    <p class="subtitle">Datos para transferencia</p>
+    <p class="subtitle">Tech & Trade - Transferencias</p>
 
     <!-- Banco -->
     <div class="data-group">
-      <span class="label">Banco</span>
+      <span class="label">Institución Bancaria</span>
       <div class="value-box">
-        <span class="value">Santander</span>
+        <span class="value" style="color: #ffffff;">Santander</span>
       </div>
     </div>
 
@@ -133,17 +156,13 @@
 
   <script>
     function copyText(elementId, btnElement) {
-      // Obtener el texto
       const textToCopy = document.getElementById(elementId).innerText;
       
-      // Copiar al portapapeles
       navigator.clipboard.writeText(textToCopy).then(() => {
-        // Cambiar el estilo del botón temporalmente
         const originalText = btnElement.innerText;
-        btnElement.innerText = '¡Copiado!';
+        btnElement.innerText = '¡LISTO!';
         btnElement.classList.add('copied');
         
-        // Regresar a la normalidad después de 2 segundos
         setTimeout(() => {
           btnElement.innerText = originalText;
           btnElement.classList.remove('copied');
