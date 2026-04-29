@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datos de Transferencia</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 350px;
+      border-radius: 16px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      padding: 24px;
+      text-align: center;
+    }
+    .profile-icon {
+      width: 60px;
+      height: 60px;
+      background-color: #2563eb;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin: 0 auto 16px auto;
+    }
+    h2 {
+      margin: 0 0 4px 0;
+      color: #1f2937;
+      font-size: 20px;
+    }
+    p.subtitle {
+      margin: 0 0 24px 0;
+      color: #6b7280;
+      font-size: 14px;
+    }
+    .data-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+    .label {
+      font-size: 12px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .value-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    .value {
+      font-size: 16px;
+      color: #111827;
+      font-family: monospace;
+      font-weight: 600;
+    }
+    .copy-btn {
+      background-color: #e5e7eb;
+      color: #374151;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .copy-btn:hover {
+      background-color: #d1d5db;
+    }
+    .copy-btn.copied {
+      background-color: #10b981;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- Iniciales o Logo -->
+    <div class="profile-icon">JS</div>
+    
+    <h2>Jonathan Salgado</h2>
+    <p class="subtitle">Datos para transferencia</p>
+
+    <!-- Banco -->
+    <div class="data-group">
+      <span class="label">Banco</span>
+      <div class="value-box">
+        <span class="value">Santander</span>
+      </div>
+    </div>
+
+    <!-- CLABE -->
+    <div class="data-group">
+      <span class="label">CLABE Interbancaria</span>
+      <div class="value-box">
+        <span class="value" id="clabe">014020568645590690</span>
+        <button class="copy-btn" onclick="copyText('clabe', this)">Copiar</button>
+      </div>
+    </div>
+
+    <!-- Cuenta -->
+    <div class="data-group">
+      <span class="label">Número de Tarjeta</span>
+      <div class="value-box">
+        <span class="value" id="cuenta">5579 1004 7601 6108</span>
+        <button class="copy-btn" onclick="copyText('cuenta', this)">Copiar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copyText(elementId, btnElement) {
+      // Obtener el texto
+      const textToCopy = document.getElementById(elementId).innerText;
+      
+      // Copiar al portapapeles
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        // Cambiar el estilo del botón temporalmente
+        const originalText = btnElement.innerText;
+        btnElement.innerText = '¡Copiado!';
+        btnElement.classList.add('copied');
+        
+        // Regresar a la normalidad después de 2 segundos
+        setTimeout(() => {
+          btnElement.innerText = originalText;
+          btnElement.classList.remove('copied');
+        }, 2000);
+      }).catch(err => {
+        console.error('Error al copiar: ', err);
+      });
+    }
+  </script>
+
+</body>
+</html>
